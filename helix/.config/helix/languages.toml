@@ -1,0 +1,212 @@
+# Helix Language Configuration
+# ~/.config/helix/languages.toml
+# https://github.com/helix-editor/helix/blob/master/languages.toml
+
+# =============================================================================
+# LANGUAGE SERVERS
+# =============================================================================
+
+[language-server.rust-analyzer]
+command = "rust-analyzer"
+
+[language-server.rust-analyzer.config]
+cargo.allFeatures = true
+cargo.loadOutDirsFromCheck = true
+cargo.buildScripts.enable = true
+procMacro.enable = true
+procMacro.attributes.enable = true
+diagnostics.enable = true
+diagnostics.experimental.enable = true
+inlayHints.bindingModeHints.enable = true
+inlayHints.chainingHints.enable = true
+inlayHints.closingBraceHints.enable = true
+inlayHints.closingBraceHints.minLines = 10
+inlayHints.closureReturnTypeHints.enable = "with_block"
+inlayHints.lifetimeElisionHints.enable = "skip_trivial"
+inlayHints.lifetimeElisionHints.useParameterNames = true
+inlayHints.parameterHints.enable = true
+inlayHints.typeHints.enable = true
+completion.autoimport.enable = true
+completion.callable.snippets = "fill_arguments"
+completion.postfix.enable = true
+checkOnSave.enable = true
+checkOnSave.command = "clippy"
+lens.enable = true
+lens.run.enable = true
+hover.actions.enable = true
+hover.actions.run.enable = true
+
+[language-server.typescript-language-server]
+command = "typescript-language-server"
+args = ["--stdio"]
+
+[language-server.typescript-language-server.config.typescript.inlayHints]
+includeInlayParameterNameHints = "all"
+includeInlayParameterNameHintsWhenArgumentMatchesName = true
+includeInlayFunctionParameterTypeHints = true
+includeInlayVariableTypeHints = true
+includeInlayPropertyDeclarationTypeHints = true
+includeInlayFunctionLikeReturnTypeHints = true
+includeInlayEnumMemberValueHints = true
+
+[language-server.typescript-language-server.config.typescript.suggest]
+includeCompletionsForImportStatements = true
+
+[language-server.typescript-language-server.config.typescript.preferences]
+importModuleSpecifier = "shortest"
+quoteStyle = "double"
+
+[language-server.typescript-language-server.config.typescript.updateImportsOnFileMove]
+enabled = "always"
+
+# =============================================================================
+# LANGUAGES
+# =============================================================================
+
+[[language]]
+name = "rust"
+scope = "source.rust"
+injection-regex = "rust"
+file-types = ["rs"]
+roots = ["Cargo.toml", "Cargo.lock"]
+auto-format = true
+language-servers = ["rust-analyzer"]
+indent = { tab-width = 4, unit = "    " }
+formatter = { command = "rustfmt", args = ["--edition", "2021"] }
+
+[language.debugger]
+name = "codelldb"
+command = "codelldb"
+transport = "stdio"
+
+[[language.debugger.templates]]
+name = "binary"
+request = "launch"
+
+[[language.debugger.templates.completion]]
+name = "binary"
+completion = "filename"
+
+[language.debugger.templates.args]
+program = "{0}"
+runInTerminal = false
+
+[[language]]
+name = "typescript"
+scope = "source.ts"
+injection-regex = "^(ts|typescript)$"
+file-types = ["ts", "mts", "cts"]
+roots = ["package.json", "tsconfig.json"]
+auto-format = true
+language-servers = ["typescript-language-server"]
+indent = { tab-width = 2, unit = "  " }
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+
+[[language]]
+name = "tsx"
+scope = "source.tsx"
+injection-regex = "^(tsx)$"
+file-types = ["tsx"]
+roots = ["package.json", "tsconfig.json"]
+auto-format = true
+language-servers = ["typescript-language-server"]
+indent = { tab-width = 2, unit = "  " }
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+
+[[language]]
+name = "javascript"
+scope = "source.js"
+injection-regex = "(js|javascript)"
+file-types = ["js", "mjs", "cjs"]
+roots = ["package.json"]
+auto-format = true
+language-servers = ["typescript-language-server"]
+indent = { tab-width = 2, unit = "  " }
+formatter = { command = "prettier", args = ["--parser", "javascript"] }
+
+[[language]]
+name = "jsx"
+scope = "source.jsx"
+injection-regex = "jsx"
+file-types = ["jsx"]
+roots = ["package.json"]
+auto-format = true
+language-servers = ["typescript-language-server"]
+indent = { tab-width = 2, unit = "  " }
+formatter = { command = "prettier", args = ["--parser", "javascript"] }
+
+[[language]]
+name = "yaml"
+scope = "source.yaml"
+injection-regex = "yml|yaml"
+file-types = [
+  "yml",
+  "yaml",
+  { glob = ".prettierrc" },
+  { glob = ".clangd" },
+  { glob = ".clang-format" },
+  { glob = ".clang-tidy" },
+  { glob = ".gem/credentials" },
+  { glob = ".kube/config" },
+  { glob = ".kube/kuberc" },
+  { glob = "yarn.lock" },
+  "sublime-syntax",
+  "bu",
+  { glob = ".stylelintrc" },
+  { glob = ".puppeteerrc" },
+]
+comment-token = "#"
+indent = { tab-width = 2, unit = "  " }
+language-servers = ["yaml-language-server"]
+formatter = { command = "yamlfmt", args = ["-"] }
+
+[[language]]
+name = "nix"
+scope = "source.nix"
+injection-regex = "nix"
+file-types = ["nix"]
+shebangs = []
+comment-token = "#"
+block-comment-tokens = { start = "/*", end = "*/" }
+language-servers = ["nil", "nixd"]
+indent = { tab-width = 2, unit = "  " }
+formatter = { command = "nixfmt" }
+auto-format = true
+
+[[language]]
+name = "toml"
+scope = "source.toml"
+injection-regex = "toml"
+file-types = [
+  "toml",
+  { glob = "pdm.lock" },
+  { glob = "poetry.lock" },
+  { glob = "Cargo.lock" },
+  { glob = "uv.lock" },
+  { glob = "containers.conf" },
+  { glob = "containers.conf.d/*.conf" },
+  { glob = "containers.conf.modules/*.conf" },
+  { glob = "mounts.conf" },
+  { glob = "policy.conf" },
+  { glob = "registries.conf" },
+  { glob = "storage.conf" },
+]
+comment-token = "#"
+language-servers = ["taplo", "tombi"]
+indent = { tab-width = 2, unit = "  " }
+
+# =============================================================================
+# GRAMMARS
+# =============================================================================
+
+[[grammar]]
+name = "toml"
+source = { git = "https://github.com/ikatyang/tree-sitter-toml", rev = "7cff70bbcbbc62001b465603ca1ea88edd668704" }
+
+[[grammar]]
+name = "yaml"
+source = { git = "https://github.com/ikatyang/tree-sitter-yaml", rev = "0e36bed171768908f331ff7dff9d956bae016efb" }
+
+[[grammar]]
+name = "nix"
+source = { git = "https://github.com/nix-community/tree-sitter-nix", rev = "1b69cf1fa92366eefbe6863c184e5d2ece5f187d" }

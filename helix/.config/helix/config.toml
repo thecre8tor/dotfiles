@@ -1,0 +1,58 @@
+theme = "focus_nova"
+
+[keys.normal]
+"backspace" = { r = ":sh cargo watch -x run | bunyan"}
+
+# Git integration using lazygit | brew install lazygit
+C-g = [":new", ":insert-output lazygit", ":buffer-close!", ":redraw"]
+
+# Disable arrow keys
+up = "no_op"
+down = "no_op"
+left = "no_op"
+right = "no_op"
+
+# To install tig: brew install tig
+[keys.normal.space]
+l = ":sh git blame -L %{cursor_line},%{cursor_line} %{buffer_name}"
+L = ":sh git blame %{buffer_name} | less -R"
+
+[keys.insert]
+up = "no_op"
+down = "no_op"
+left = "no_op"
+right = "no_op"
+
+[keys.select]
+up = "no_op"
+down = "no_op"
+left = "no_op"
+right = "no_op"
+
+[editor]
+line-number = "absolute"
+color-modes = true
+end-of-line-diagnostics = "hint"
+mouse = false
+auto-pairs = true
+bufferline = "multiple"
+true-color = true
+
+[editor.auto-save]
+focus-lost = true
+after-delay.enable = true
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.statusline]
+left = ["mode", "spinner", "file-name"]
+right = ["diagnostics", "position", "file-encoding"]
+
+[editor.inline-diagnostics]
+cursor-line = "warning"
+
+[editor.lsp]
+display-inlay-hints = true

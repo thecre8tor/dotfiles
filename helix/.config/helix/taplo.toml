@@ -1,0 +1,5 @@
+# ~/.config/helix/taplo.toml  or  in your project root
+[[rule]]
+include = ["languages.toml"]
+schema.enabled = true
+schema.url = "https://raw.githubusercontent.com/helix-editor/helix/master/languages.toml"
